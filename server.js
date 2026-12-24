@@ -7,6 +7,10 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
+app.use((req, res, next) => {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+  next();
+});
 let tasks = [
   { id: 1, title: "Docker basics kathukanum", completed: false },
   { id: 2, title: "GitHub Actions test pananum", completed: false },
@@ -32,8 +36,8 @@ app.post("/api/tasks", (req, res) => {
 
 app.delete("/api/tasks/:id", (req, res) => {
   const id = parseInt(req.params.id);
-  tasks = tasks.filter(task => task.id !== id);
-  res.json({ message: 'Task deleted!' });
+  tasks = tasks.filter((task) => task.id !== id);
+  res.json({ message: "Task deleted!" });
 });
 
 app.listen(PORT, () => {
